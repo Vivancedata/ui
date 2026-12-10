@@ -61,6 +61,17 @@ describe("check-ui-boundary", () => {
     expect(result.stdout).toContain("UI boundary check passed");
   });
 
+  it("accepts a re-export through a single-component subpath", () => {
+    writeUiFile(
+      "theme-provider.tsx",
+      '"use client";\n\nexport { ThemeProvider } from "@vivancedata/ui/components/theme-provider";\n'
+    );
+
+    const result = runBoundary();
+
+    expect(result.status).toBe(0);
+  });
+
   it("fails on a fork of a package component and names the import to use", () => {
     writeUiFile("badge.tsx", forkedBadge);
 
