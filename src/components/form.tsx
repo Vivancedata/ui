@@ -2,11 +2,18 @@
 
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
-import ReactHookForm, { type ControllerProps, type FieldPath, type FieldValues } from "react-hook-form";
+import {
+  Controller,
+  FormProvider,
+  useFormContext,
+  type ControllerProps,
+  type FieldPath,
+  type FieldValues,
+} from "react-hook-form";
 import { cn } from "../lib/utils";
 import { Label } from "./label";
 
-const Form = ReactHookForm.FormProvider;
+const Form = FormProvider;
 
 type FormFieldContextValue<
   TFieldValues extends FieldValues = FieldValues,
@@ -24,7 +31,7 @@ const FormField = <
   ...props
 }: ControllerProps<TFieldValues, TName>) => (
   <FormFieldContext.Provider value={{ name: props.name }}>
-    <ReactHookForm.Controller {...props} />
+    <Controller {...props} />
   </FormFieldContext.Provider>
 );
 
@@ -37,13 +44,13 @@ const FormItemContext = React.createContext<FormItemContextValue>({} as FormItem
 const useFormField = () => {
   const fieldContext = React.useContext(FormFieldContext);
   const itemContext = React.useContext(FormItemContext);
-  const { getFieldState, formState } = ReactHookForm.useFormContext();
+  const { getFieldState, formState } = useFormContext();
 
-  const fieldState = getFieldState(fieldContext.name, formState);
-
-  if (!fieldContext) {
+  if (!fieldContext.name) {
     throw new Error("useFormField should be used within <FormField>");
   }
+
+  const fieldState = getFieldState(fieldContext.name, formState);
 
   const { id } = itemContext;
 
