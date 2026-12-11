@@ -85,6 +85,17 @@ const nextConfig = {
 };
 ```
 
+A **server component** (a root layout, say) that imports from the barrel makes
+Next register every `"use client"` module the barrel reaches as a client
+reference on that route; tree-shaking does not apply to that list. Import client
+components into server components through their own subpath instead:
+
+```ts
+export { ThemeProvider } from "@vivancedata/ui/components/theme-provider";
+```
+
+The boundary checker accepts that form as a thin re-export.
+
 ### 4. Use the package `cn()` — not a local copy
 
 ```ts
@@ -324,6 +335,7 @@ the tarball resolves correctly and no token is needed.
 | Entry | Resolves to |
 |-------|-------------|
 | `@vivancedata/ui` | components, hooks, utilities (TS source on `import`, CJS build on `require`) |
+| `@vivancedata/ui/components/<name>` | one component module, `src/components/<name>.tsx` (TS source; needs `transpilePackages`) |
 | `@vivancedata/ui/styles` | `src/styles/globals.css` |
 | `@vivancedata/ui/tailwind` | `tailwind.preset.ts` |
 | `@vivancedata/ui/tailwind-config` | ready-made `tailwind.config.ts` |
