@@ -23,6 +23,19 @@ export default tseslint.config(
           argsIgnorePattern: "^_",
         },
       ],
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "react-hook-form",
+              importNames: ["default"],
+              message:
+                "react-hook-form has no default export (undefined at runtime under ESM). Use named imports: import { FormProvider, Controller } from \"react-hook-form\".",
+            },
+          ],
+        },
+      ],
     },
   }
 );
